@@ -1,124 +1,67 @@
-<a href="https://deepwiki.com/abdelrahman-elsaady/Mostaqel-nextjs"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
+# Mostaqel
 
-# Mostaqel Next.js Project
+A freelance marketplace where clients post projects and freelancers send proposals, chat and get paid. This repo is the Next.js frontend. The API is in [mostaqelCloneBackEnd](https://github.com/mahmoudYousssef/mostaqelCloneBackEnd).
 
-A modern freelance platform built with Next.js, featuring a robust tech stack and comprehensive features for freelancers and clients.
+Built as the ITI graduation project by a team. My part: payments (Stripe and PayPal) and parts of the frontend and backend.
 
-## 🚀 Features
+There is no live demo hosted right now.
 
-- **Authentication & Authorization**
-  - Google OAuth integration
-  - Microsoft login support
-  - JWT-based authentication
-  - NextAuth.js integration
+## Features
 
-- **Payment Integration**
-  - Stripe payment processing
-  - PayPal integration
-  - Secure payment handling
+- Sign up and log in with email or Google (NextAuth.js and JWT)
+- Freelancer and client areas: projects, proposals, portfolio, account pages
+- Real-time messaging and notifications (Socket.IO, Pusher, Ably)
+- Payments with Stripe and PayPal
+- Arabic and English with RTL support (i18next)
+- Forms with validation (Formik, React Hook Form, Yup)
 
-- **Real-time Features**
-  - Socket.IO for real-time communication
-  - Pusher integration for live updates
-  - Ably for real-time messaging
+## Tech stack
 
-- **Internationalization**
-  - i18next integration
-  - Multi-language support
-  - RTL support
+Next.js 14, React, NextAuth.js, Tailwind CSS, Material UI, NextUI, Bootstrap, Framer Motion, Axios, i18next, Stripe, PayPal, Socket.IO, Pusher, Ably.
 
-- **UI/UX**
-  - Material-UI components
-  - NextUI components
-  - Tailwind CSS for styling
-  - Framer Motion animations
-  - Responsive design
-  - Bootstrap integration
+## Run locally
 
-- **Form Handling**
-  - Formik integration
-  - React Hook Form
-  - Yup validation
-  - Date picker
-  - Select components
+You need Node.js 18 or newer and the backend running (see its README).
 
-- **Additional Features**
-  - Email notifications (SendGrid)
-  - Cookie management
-  - Country list integration
-  - Pagination
-  - Toast notifications
-  - SweetAlert2 for beautiful alerts
+```bash
+git clone https://github.com/mahmoudYousssef/Mostaqel.git
+cd Mostaqel
+npm install
+```
 
-## 🛠️ Tech Stack
+Create `.env.local`:
 
-- **Frontend Framework**: Next.js 14
-- **UI Libraries**: 
-  - Material-UI
-  - NextUI
-  - Tailwind CSS
-  - Bootstrap
-- **State Management**: React Hooks
-- **Form Management**: Formik, React Hook Form
-- **Validation**: Yup
-- **Authentication**: NextAuth.js, JWT
-- **Payment Processing**: Stripe, PayPal
-- **Real-time Communication**: Socket.IO, Pusher, Ably
-- **Internationalization**: i18next
-- **Styling**: Tailwind CSS, Emotion
-- **Development Tools**: ESLint, PostCSS
+```env
+BASE_URL=http://localhost:3344
+NEXT_PUBLIC_API_URL=http://localhost:3344
+NEXTAUTH_URL=http://localhost:3000
+JWT_SECRET=your_jwt_secret
+AUTH_GOOGLE_ID=your_google_client_id
+AUTH_GOOGLE_SECRET=your_google_client_secret
+NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_publishable_key
+NEXT_PUBLIC_PAYPAL_CLIENT_ID=your_paypal_client_id
+NEXT_PUBLIC_ABLY_API_KEY=your_ably_key
+NEXT_PUBLIC_PUSHER_CLUSTER=your_pusher_cluster
+```
 
-## 🚀 Getting Started
+`BASE_URL` and `NEXT_PUBLIC_API_URL` should point to the running backend. JWT_SECRET must match the backend.
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/Mostaqel-nextjs.git
-   cd Mostaqel-nextjs
-   ```
+```bash
+npm run dev
+```
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+Open http://localhost:3000. Other scripts: `npm run build`, `npm start`, `npm run lint`.
 
-3. **Set up environment variables**
-   Create a `.env.local` file with the following variables:
-   ```
-   BASE_URL=your_base_url
-   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_key
-   LOCAL_URL=your_local_url
-   NEXT_PUBLIC_API_URL=your_api_url
-   ```
+## Folder structure
 
-4. **Run the development server**
-   ```bash
-   npm run dev
-   ```
-
-5. **Build for production**
-   ```bash
-   npm run build
-   npm start
-   ```
-
-## 📝 Available Scripts
-
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm start` - Start production server
-- `npm run lint` - Run ESLint
-
-## 🔧 Configuration
-
-The project uses various configuration files:
-- `next.config.mjs` - Next.js configuration
-- `tailwind.config.js` - Tailwind CSS configuration
-- `postcss.config.mjs` - PostCSS configuration
-- `.eslintrc.json` - ESLint configuration
-
-## 📦 Dependencies
-
-The project uses a wide range of dependencies for different functionalities. Check `package.json` for the complete list.
-
-
-
+```
+src/app/
+  login, register, session   authentication
+  account, portifolio        profile and portfolio
+  freelancers, project, myProjects   browsing and managing work
+  messages, chat             messaging
+  payment                    Stripe and PayPal flows
+  api, actions, middelware   route handlers and server code
+  components, context, hooks shared UI and state
+public/locales/ar, en        translations
+```
