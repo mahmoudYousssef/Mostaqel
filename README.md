@@ -1,10 +1,11 @@
 # Mostaqel
 
+Live demo: https://mostaqel-web.vercel.app
+
 A freelance marketplace where clients post projects and freelancers send proposals, chat and get paid. This repo is the Next.js frontend. The API is in [mostaqelCloneBackEnd](https://github.com/mahmoudYousssef/mostaqelCloneBackEnd).
 
 Built as the ITI graduation project by a team.
 
-There is no live demo hosted right now.
 
 ## Features
 
