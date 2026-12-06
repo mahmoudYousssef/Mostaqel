@@ -1,4 +1,3 @@
-
 import {Noto_Kufi_Arabic} from 'next/font/google';
 import "./globals.css";
 import Navbar from "./components/navbar/page";
@@ -16,10 +15,31 @@ const NotoKufiArabic = Noto_Kufi_Arabic({
     
 
 export const metadata = {
+  metadataBase: new URL('https://mostaqel-web.vercel.app'),
   title: "مستقل",
   description: "Mostaqel clone mearn stack iti final project",
   icons: {
     icon: '/logo.png',
+  },
+  openGraph: {
+    title: 'Mostaqel - Freelance marketplace',
+    description: 'Freelance marketplace built with Next.js 14, Node/Express and MongoDB: post projects, send proposals, hire freelancers.',
+    url: 'https://mostaqel-web.vercel.app',
+    siteName: 'Mostaqel',
+    images: [{
+      url: '/og-image.png',
+      width: 1200,
+      height: 630,
+      alt: 'Mostaqel - freelance marketplace built with Next.js 14',
+    }],
+    locale: 'en_US',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Mostaqel - Freelance marketplace',
+    description: 'Freelance marketplace built with Next.js 14, Node/Express and MongoDB: post projects, send proposals, hire freelancers.',
+    images: ['/og-image.png'],
   },
 };
 
