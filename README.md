@@ -7,6 +7,10 @@ A freelance marketplace where clients post projects and freelancers send proposa
 Built as the ITI graduation project by a team.
 
 
+![Mostaqel clone home page showing the Arabic right-to-left marketplace navigation](docs/marketplace.png)
+
+*Actual capture of the deployed frontend. This is an ITI team-built clone, not the official Mostaqel site.*
+
 ## Features
 
 - Sign up and log in with email or Google (NextAuth.js and JWT)
@@ -27,7 +31,7 @@ You need Node.js 18 or newer and the backend running (see its README).
 ```bash
 git clone https://github.com/mahmoudYousssef/Mostaqel.git
 cd Mostaqel
-npm install
+npm ci
 ```
 
 Create `.env.local`:
@@ -52,6 +56,12 @@ npm run dev
 ```
 
 Open http://localhost:3000. Other scripts: `npm run build`, `npm start`, `npm run lint`.
+
+## Architecture decisions
+
+- **UI and API in separate repos:** the Next.js App Router owns pages and layouts, while the Express service owns marketplace data. `BASE_URL` is used by server-side code, and `NEXT_PUBLIC_API_URL` by browser code.
+- **Translation separate from UI:** `public/locales/ar` and `public/locales/en` keep translations out of page components. Arabic uses a right-to-left layout.
+- **Feature routes:** project discovery, proposals, messages, and payment screens have their own routes. Live messaging and payment flows need configured services and a running API; the homepage screenshot does not verify those integrations.
 
 ## Folder structure
 
